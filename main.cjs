@@ -9,16 +9,43 @@ function createWindow() {
     minHeight: 650,
     title: 'BioChem Lab Calculator',
     backgroundColor: '#f4f7fb',
+
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true
     }
   });
-  win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+
+  const indexPath = path.join(
+    app.getAppPath(),
+    'dist',
+    'index.html'
+  );
+
+  win.loadFile(indexPath);
+
+  // Show loading or error information if the page fails
+  win.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
+    console.error('Failed to load application:', errorCode, errorDescription);
+  });
+
+  // Open DevTools only if needed for debugging
+  // win.webContents.openDevTools();
 }
+
 app.whenReady().then(() => {
   createWindow();
-  app.on('activate', () => { if (BrowserWindow.getAllWindows().length === 0) createWindow(); });
+
+  app.on('activate', () => {
+    if (BrowserWindow.getAllWindows().length === 0) {
+      createWindow();
+    }
+  });
 });
-app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });
+
+app.on('window-all-closed', () => {
+  if (process.platform !== 'darwin') {
+    app.quit();
+  }
+});
