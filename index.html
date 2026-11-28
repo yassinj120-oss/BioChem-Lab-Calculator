@@ -1,47 +1,106 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
 
   <meta
     name="viewport"
-    content="width=device-width, initial-scale=1.0"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
   />
 
   <meta name="theme-color" content="#102a43" />
 
-  <meta
-    name="description"
-    content="BioChem Lab Calculator - Laboratory calculation application"
-  />
-
   <title>BioChem Lab Calculator</title>
 
-  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-  <link rel="stylesheet" href="./style.css" />
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: #f3f6fa;
+      color: #17324d;
+    }
+
+    #loading-screen {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px;
+    }
+
+    #loading-screen h1 {
+      font-size: clamp(24px, 6vw, 42px);
+      margin-bottom: 15px;
+    }
+
+    #loading-screen p {
+      font-size: 20px;
+      color: #718398;
+    }
+
+    .loader {
+      width: 45px;
+      height: 45px;
+      border: 5px solid #d7e4ef;
+      border-top-color: #1765a7;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-top: 25px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    #error-screen {
+      display: none;
+      min-height: 100vh;
+      padding: 30px;
+      text-align: center;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    #error-screen h2 {
+      color: #b42318;
+    }
+
+    #error-screen p {
+      max-width: 600px;
+      line-height: 1.7;
+    }
+  </style>
 </head>
 
 <body>
-  <div id="app">
-    <div
-      style="
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: Arial, sans-serif;
-        color: #17324d;
-        background: #f3f6fa;
-      "
-    >
-      <div style="text-align: center; padding: 30px;">
-        <h2>BioChem Lab Calculator</h2>
-        <p>Loading application...</p>
-      </div>
-    </div>
+
+  <div id="loading-screen">
+    <h1>BioChem Lab Calculator</h1>
+    <p>Loading application...</p>
+    <div class="loader"></div>
   </div>
 
+  <div id="error-screen">
+    <h2>Application failed to load</h2>
+    <p>
+      The application JavaScript could not be loaded.
+      Please check the GitHub Pages deployment and project files.
+    </p>
+  </div>
+
+  <div id="app"></div>
+
   <script type="module" src="./main.js"></script>
+
 </body>
 </html>
